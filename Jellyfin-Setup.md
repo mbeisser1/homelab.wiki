@@ -1,7 +1,7 @@
 # User and Groups
 Check [user setup](user-setup).
 
-Ensure the user primary group as `hosted` to match the mergerfs pool permissions. (Samba shares `/pool` as well!)
+Ensure the user primary group is `hosted` to match the `mergerfs` pool permissions. (Samba shares `/pool` as well!)
 ```sh
 id mbeisser
 uid=1000(mbeisser) gid=20250(hosted) groups=20250(hosted),123(docker)
@@ -55,7 +55,7 @@ sudo intel_gpu_top
 - [Docker Hub images](https://hub.docker.com/r/jellyfin/jellyfin/)
 - [Docker compose](https://github.com/mbeisser1/homelab/tree/main/nas/docker/jellyfin)
 
-We don't want to run as root. That screws up our permissions.
+We don't want to run the container as root. That screws up our permissions.
 
 Make docker volume directories.
 ```sh
@@ -64,10 +64,10 @@ mkdir -p ~/hosted/docker/jellyfin/{config,cache}
 
 Find the correct device:
 ```sh
+# Be sure to list the `renderer` and `card` in the compose file.
 ls -la /dev/dri/by-path/
 lshw -C display
 ```
-Be sure to list the `renderer` and `card`
 
 Jellyfin access: 
 ```
