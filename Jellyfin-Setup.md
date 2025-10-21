@@ -47,13 +47,13 @@ Verify drivers:
 clinfo | grep "Device Name"
 ```
 Check GPU usage:
-```sj
+```sh
 sudo intel_gpu_top
 ```
 
 # Docker
-Dockher Hub Images: https://hub.docker.com/r/jellyfin/jellyfin/
-Docker Compose: https://github.com/mbeisser1/homelab/tree/main/nas/docker/jellyfin
+- [Docker Hub images](https://hub.docker.com/r/jellyfin/jellyfin/)
+- [Docker compose](https://github.com/mbeisser1/homelab/tree/main/nas/docker/jellyfin)
 
 We don't want to run as root. That screws up our permissions.
 
@@ -62,7 +62,7 @@ Make docker volume directories.
 mkdir -p ~/hosted/docker/jellyfin/{config,cache}
 ```
 
-Find the correct device
+Find the correct device:
 ```sh
 ls -la /dev/dri/by-path/
 lshw -C display
@@ -71,5 +71,52 @@ Be sure to list the `renderer` and `card`
 
 Jellyfin access: 
 ```
-http://nas-dev:8096 
+http://127.0.0.1:8096 
 ```
+
+Check if Jellyfin can see the GPU:
+```sh
+docker exec jellyfin /usr/lib/jellyfin-ffmpeg/vainfo
+```
+
+| Jellyfin Codec  | VAProfile Name       | Decode (VLD) | Encode (EncSliceLP) |
+|-----------------|----------------------|--------------|-----------------------|
+| H.264 (AVC)     | VAProfileH264*       | Yes          | Yes                   |
+| H.265 (HEVC)    | VAProfileHEVC*       | Yes          | Yes                   |
+| H.265 10-bit    | VAProfileHEVCMain10  | Yes          | Yes                   |
+| VP9             | VAProfileVP9*       | Yes          | Yes                   |
+| AV1             | VAProfileAV1Profile0  | Yes          | Yes                   |
+| MPEG-2          | VAProfileMPEG2*      | Yes          | No                    |
+| VC-1            | VAProfileVC1*       | Yes          | No                    |
+
+
+# Jellyfin Config
+## Options
+- Don't enable nfo's if the filesystem mount is read-only.
+- Make sure to enable hardware decoding for Trickplay
+
+## Transcoding
+Hardware Acceleration: Intel Quicksync (QSV)
+
+Enable hardware decoding for:
+- ✅ H264
+- ✅ HEVC
+- ✅ MPEG2
+- ✅ VC1
+- ❌ VP8
+- ✅ VP9
+- ✅ AV1
+- ✅ HEVC 10bit
+- ✅ VP9 10bit
+- ✅ HEVC RExt 8/10bit
+- ✅ HEVC RExt 12bit
+- ✅ Prefer OS native DXVA or VA-API hardware decoders
+
+Hardware encoding options
+- ✅ Enable hardware encoding
+- ✅ Enable Intel Low-Power H.264 hardware encoder
+- ✅ Enable Intel Low-Power HEVC hardware encoder
+
+Encoding format options
+- ✅ Allow encoding in HEVC format
+- ✅ Allow encoding in AV1 format
