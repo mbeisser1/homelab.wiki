@@ -1,5 +1,5 @@
 - [Section Name](Section-Page)
   - [Page 1](Page-1)
   - [Page 2](Page-2)
-  - [Jellyfin](Jellyfin)
+  - [Jellyfin](Jellyfin-Setup)
 - [Other Section](Other-Page)
