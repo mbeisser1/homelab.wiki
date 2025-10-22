@@ -43,16 +43,17 @@ Recently replaced all drives.
 | Component | Model / Details | Notes | Cost (USD) |
 |------------|-----------------|--------|-------------|
 | **Case** | [Corsair Obsidian Series 450D (CC‑9011049‑WW)](https://www.corsair.com/us/en/p/pc-cases/cc-9011049-ww/obsidian-series-450d-mid-tower-pc-case-cc-9011049-ww) | Mid‑tower ATX | 116 |
-| **Motherboard** | [ASUS Z170-A](https://www.amazon.com/dp/B012NH05UW?ref_=ppx_hzod_title_dt_b_fed_asin_title_2_0)  | ATX, DDR4 | — |
+| **Motherboard** | [ASUS Z170-A](https://www.amazon.com/dp/B012NH05UW)  | ATX, DDR4 | 155 |
 | **CPU** | [Intel Core i7‑6700K](https://www.amazon.com/dp/B012M8LXQW) | 4 cores / 8 threads, 4.0 GHz base (4.2 GHz boost), LGA 1151 | 340 |
-| **CPU Cooler** | [Cooler Master Hyper 212 EVO (RR-212E-20PK-R2)](https://www.amazon.com/dp/B005O65JXI?ref_=ppx_hzod_title_dt_b_fed_asin_title_1_0) |  | 30 |
-| **RAM** | [G.SKILL Ripjaws V Series DDR4 RAM (F4-2400C15D-32GVR)](https://www.amazon.com/dp/B018OB5RB8?ref_=ppx_hzod_title_dt_b_fed_asin_title_1_1) | (2x16GB) 32GB 2400MT/s  | 130 |
+| **CPU Cooler** | [Cooler Master Hyper 212 EVO (RR-212E-20PK-R2)](https://www.amazon.com/dp/B005O65JXI) |  | 30 |
+| **RAM** | [G.SKILL Ripjaws V Series DDR4 RAM (F4-2400C15D-32GVR)](https://www.amazon.com/dp/B018OB5RB8) | (2x16GB) 32GB 2400MT/s  | 130 |
 | **GPU** | NVIDIA GeForce RTX 3090 | Founders Edition 24GB GDDR6   | 900 |
-| **PSU** | [CORSAIR HX1000](https://www.amazon.com/dp/B07RX2DRXQ?ref_=ppx_hzsearch_conn_dt_b_fed_asin_title_15) | 1000 W, 80+ Platinum, fully modular | — |
-| **Wifi** | [ASUS Wi-Fi PCI Express Adapter (PCE-AC56)](https://www.amazon.com/dp/B00JNA337K?ref_=ppx_hzod_title_dt_b_fed_asin_title_1_1) | | 63 |
-| **HDD** | [WD Blue 4TB - 5400 RPM SATA (WD40EZRZ)](https://www.amazon.com/dp/B013HNYV8I?ref_=ppx_hzod_title_dt_b_fed_asin_title_1_2) | | | 125 |
-| **Blu-Ray** | [LG WH16NS40 SATA 16x Blu-ray Disc Rewriter](https://www.amazon.com/dp/B00E7B08MS?ref_=ppx_hzod_title_dt_b_fed_asin_title_1_0) | | | 60 |
-| **Total** |  |  | — |
+| **GPU Cables | (12P to 2x 8P PCIe Adapter)[https://www.amazon.com/dp/B08Z5QYMFR] | 300cm | 20 |
+| **PSU** | [CORSAIR HX1000](https://www.amazon.com/dp/B07RX2DRXQ) | 1000 W, 80+ Platinum, fully modular | 170 |
+| **Wifi** | [ASUS Wi-Fi PCI Express Adapter (PCE-AC56)](https://www.amazon.com/dp/B00JNA337K) | | 63 |
+| **HDD** | [WD Blue 4TB - 5400 RPM SATA (WD40EZRZ)](https://www.amazon.com/dp/B013HNYV8I) | | 125 |
+| **Blu-Ray** | [LG WH16NS40 SATA 16x Blu-ray Disc Rewriter](https://www.amazon.com/dp/B00E7B08MS) | | 60  |
+| **Total** |  |  | 2109 |
 
 
 # New Setup
