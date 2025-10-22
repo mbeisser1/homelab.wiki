@@ -41,10 +41,10 @@ This didn't have any features I needed and breaks the easy NordVPN VPN setup.
   - 9.9.9.9 (quad nine)
   - 1.1.1.1 (cloud flare)
 
-| Client Name | MAC Address | IP Address | DNS Server | Host Name |
-|-------------|-------------|------------|------------|-----------|
-| NAS Workstation | ZZ:66:DE:4F:69:F4 | 192.168.50.100 | Default | - |
-| Windows 11 VM | <get from VM> | 192.168.50.110 | Default | - |
-| NAS Hosted | <get from VM> | 192.168.50.120 | Default | - |
-| Brother Printer HL-2280DW | 00:80:92:CB:6B:AE | 192.168.50.200 | Default | brother |
+| Client Name               | MAC Address       | IP Address     |
+|---------------------------|-------------------|----------------|
+| NAS Workstation           | XX:66:DE:4F:69:F4 | 192.168.50.100 |
+| Windows 11 VM             | VM assigned       | 192.168.50.110 |
+| NAS Hosted                | VM assigned       | 192.168.50.120 |
+| Brother Printer HL-2280DW | 00:80:92:CB:6B:AE | 192.168.50.200 |
 
