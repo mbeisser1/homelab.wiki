@@ -1,5 +1,5 @@
 # User and Groups
-Check [user setup](user-setup).
+Check [user setup](User-Setup).
 
 Ensure the user primary group is `hosted` to match the `mergerfs` pool permissions. (Samba shares `/pool` as well!)
 ```sh
