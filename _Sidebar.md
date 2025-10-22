@@ -1,5 +1,7 @@
-- [Section Name](Section-Page)
-  - [Page 1](Page-1)
-  - [Page 2](Page-2)
+- NAS Workstation
+  - [Router](RT-BE88U)
+  - User & Groups
   - [Jellyfin](Jellyfin-Setup)
-- [Other Section](Other-Page)
+- Virtual Machines
+  - [Windows 11](Windows-11)
+  - [Ubuntu Hosted](Page-2)
