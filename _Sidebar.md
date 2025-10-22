@@ -1,5 +1,5 @@
 - NAS Workstation
-  - [Router](RT-BE88U)
+  - [Router](ASUS-RT-BE88U)
   - [User Setup](New-User)
   - [Jellyfin](Jellyfin-Setup)
 - Virtual Machines
