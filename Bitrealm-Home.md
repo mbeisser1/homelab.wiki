@@ -60,10 +60,28 @@ Recently replaced all drives.
 
 ## Hardware
 
-Hardware:
+## Machine Layout
 
-    Ubuntu host OS (native Linux)
-    Intel Arc A310 - host display + Jellyfin transcoding
-    RTX 3090 - PRIME offload for Unreal Engine on host, passthrough to Windows VM when gaming
-    Windows 11 VM - gaming with RTX 3090 passthrough, accessed via Looking Glass + SPICE + Scream
-    Linux VM - self-hosted services (Nextcloud, XWiki, etc.) without GPU
+- Ubuntu Host OS (native Linux)
+   - Dev
+     - Unreal 5 - offload to RTX 3090 (no windows VM)
+   - Docker
+     - Jellyfin
+       - Use Arc A310 for transcoding
+       - Connect externally via tailscale
+   - VMs
+     - Hosted Services (Ubuntu 24.04)
+       - Connected to Hetzner vps via Wireguard
+       - Docker
+         - XWiki
+         - Nextcloud
+         - Joplin
+         - OnlyOffice
+         - Cockpit
+         - Wireguard
+     - Gaming (Windows 11)
+       - RTX 3090 pass through, accessed via Looking Glass + SPICE + Scream?
+       - Office
+- Hetzner VPS
+  - Hosts bitrealm.dev
+  - Reverse proxy for hosted services
