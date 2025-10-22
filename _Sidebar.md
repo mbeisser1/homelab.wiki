@@ -4,4 +4,4 @@
   - [Jellyfin](Jellyfin-Setup)
 - Virtual Machines
   - [Windows 11](Windows-11)
-  - [Ubuntu Hosted](Page-2)
+  - [Hosted Services](Hosted-Services-VM)
