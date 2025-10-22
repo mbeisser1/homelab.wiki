@@ -1,6 +1,6 @@
 - NAS Workstation
   - [Router](RT-BE88U)
-  - [User & Groups](Users-Groups)
+  - [User Setup](New-User)
   - [Jellyfin](Jellyfin-Setup)
 - Virtual Machines
   - [Windows 11](Windows-11)
