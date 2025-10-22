@@ -40,3 +40,11 @@ This didn't have any features I needed and breaks the easy NordVPN VPN setup.
 - Set DNS (should we do this here or at WAN level?)
   - 9.9.9.9 (quad nine)
   - 1.1.1.1 (cloud flare)
+
+| Client Name | MAC Address | IP Address | DNS Server | Host Name |
+|-------------|-------------|------------|------------|-----------|
+| NAS Workstation | ZZ:66:DE:4F:69:F4 | 192.168.50.100 | Default | - |
+| Windows 11 VM | <get from VM> | 192.168.50.110 | Default | - |
+| NAS Hosted | <get from VM> | 192.168.50.120 | Default | - |
+| Brother Printer HL-2280DW | 00:80:92:CB:6B:AE | 192.168.50.200 | Default | brother |
+
