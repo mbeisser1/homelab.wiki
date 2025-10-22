@@ -48,3 +48,9 @@ This didn't have any features I needed and breaks the easy NordVPN VPN setup.
 | NAS Hosted                | VM assigned       | 192.168.50.120 |
 | Brother Printer HL-2280DW | 00:80:92:CB:6B:AE | 192.168.50.200 |
 
+## VPN
+**VPN Fusion**
+- Add NordVPN
+  - Generate new token: Home > NordVPN > Access token
+- Apply to all devices - No
+  - Add devices as needed
