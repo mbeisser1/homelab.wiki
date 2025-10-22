@@ -34,13 +34,13 @@ In virt-manager:
 
 ## Guest VM Setup
 
-### 2. Mount VirtioFS at /pool
+### Mount VirtioFS at /pool
 ```bash
 sudo mkdir -p /pool
 sudo mount -t virtiofs pool /pool
 ```
 
-### 3. Verify the mount
+### Verify the mount
 ```bash
 mount | grep virtiofs
 df -h /pool
