@@ -2,56 +2,80 @@
 Use virtiofs for simplicity. (Could use 9p/Plan 9 but more complicated.)
 - The guest root can modify files on the shared pool. 
 - UID/GID mapping passes through transparently. Permissions on `/pool` will be the same in the guest as on the host.
-- Other VMs can also access the same `/pool` from the host. Concurrent access is safe for SnapRAID
+- Other VMs can also access the same `/pool` from the host. Concurrent access is safe for SnapRAID,
 
-## Host System
+## Host Machine Setup (Ubuntu)
 
-### Install VirtioFS daemon
-```bash
-sudo apt-get install virtiofsd
-sudo systemctl enable virtiofsd
-sudo systemctl start virtiofsd
-```
+1. Install required packages:
+   ```bash
+   sudo apt update
+   sudo apt install qemu-guest-agent libvirt-daemon-system virtiofsd
+   ```
 
-### Enabled shared memory
-In virt-manager:
-- Select the VM
-- Click **Details**
-- Navigate to **Memory**
-- Check **Enable Shared Memory**
-- Click **Apply**
+2. Create socket directory with proper permissions:
+   ```bash
+   sudo mkdir -p /var/run/virtiofsd
+   sudo chown root:libvirt-qemu /var/run/virtiofsd
+   sudo chmod 770 /var/run/virtiofsd
+   ```
 
-### Add VirtioFS device to VM
-- Open virt-manager
-- Right-click your VM → **Details**
-- Click **+ Add Hardware** (bottom left)
-- Select **Filesystem**
-- Configure as follows:
-  - **Driver**: `VirtioFS`
-  - **Source Path**: `/path/to/snapraid/pool` (the actual host path to your SnapRAID pool)
-  - **Target Path**: `pool` (this becomes the mount tag)
-  - Click **Finish**
+3. Edit VM configuration:
+   ```bash
+   virsh edit nas-hosted
+   ```
+
+4. Enable shared memory
+    ```xml
+    <memory unit='KiB'>33554432</memory>
+    <currentMemory unit='KiB'>33554432</currentMemory>
+ 
+    <memoryBacking>
+      <source type='memfd'/>
+      <access mode='shared'/> <!-- here! -->
+    </memoryBacking>
+    ``` 
+
+5. Add to `<devices>` section:
+   ```xml
+    <filesystem type='mount' accessmode='passthrough'>
+      <driver type='virtiofs'/>
+      <source dir='/pool'/>
+      <target dir='shared_pool'/>
+      <address type='pci' domain='0x0000' bus='0x07' slot='0x00' function='0x0'/>
+    </filesystem>
+   ```
 
 ## Guest VM Setup
 
-### Mount VirtioFS at /pool
-```bash
-sudo mkdir -p /pool
-sudo mount -t virtiofs pool /pool
-```
+1. Install required packages:
+   ```bash
+   sudo apt update
+   sudo apt install qemu-guest-agent
+   ```
 
-### Verify the mount
-```bash
-mount | grep virtiofs
-df -h /pool
-```
+2. Create mount point:
+   ```bash
+   sudo mkdir -p /pool
+   ```
 
-### 4. Make it persistent (optional)
-Add to `/etc/fstab`:
-```
-pool /pool virtiofs defaults 0 0
-```
+3. Mount the shared directory:
+   ```bash
+   sudo mount -t virtiofs shared_pool /pool
+   ```
 
-Then test with:
-```bash
-sudo mount -a
+4. Add to `/etc/fstab`:
+   ```
+   shared_pool /mnt/pool virtiofs rw,relatime 0 0
+   ```
+
+## Restart Services
+
+1. On host, restart libvirt service:
+   ```bash
+   sudo systemctl restart libvirtd
+   ```
+
+2. On VM, restart the guest services:
+   ```bash
+   sudo systemctl restart qemu-guest-agent
+   ```
