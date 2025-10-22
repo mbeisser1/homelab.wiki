@@ -1,4 +1,4 @@
-# System Setup
+# Overview
 
 I wanted a single workstation that could:
 - daily driver
@@ -7,7 +7,37 @@ I wanted a single workstation that could:
 - NAS
 - run hosted services (expose via vps)
 
-# Existing Setup
+# Desired System Setup
+
+- Ubuntu Host OS (native Linux)
+   - Dev
+     - Unreal 5 - offload to RTX 3090 (no windows VM)
+   - Docker
+     - Jellyfin
+       - Use Arc A310 for transcoding
+       - Connect externally via tailscale
+   - VMs
+     - Hosted Services (Ubuntu 24.04)
+       - Connected to Hetzner vps via Wireguard
+       - Docker
+         - XWiki
+         - Nextcloud
+         - Joplin
+         - OnlyOffice
+         - Cockpit
+         - Wireguard
+     - Gaming (Windows 11)
+       - RTX 3090 pass through, accessed via Looking Glass + SPICE + Scream?
+       - Office
+- Hetzner VPS
+  - Hosts bitrealm.dev
+  - Reverse proxy for hosted services
+
+## Hardware
+
+
+# Previous Setup
+I had 2 old machines; A NAS and a gaming PC. The power supply on the NAS died, and the only way to turn the PC on was to get down and press the power button conveniently hidden below the graphics card on the motherboard.
 
 ## NAS (2015)
 | Component | Model / Details | Notes | Price $ (USD) |
@@ -55,33 +85,3 @@ Recently replaced all drives.
 | **Blu-Ray** | [LG WH16NS40 SATA 16x Blu-ray Disc Rewriter](https://www.amazon.com/dp/B00E7B08MS) | | 60  |
 | **Total** |  |  | 2109 |
 
-
-# New Setup
-
-## Hardware
-
-## Machine Layout
-
-- Ubuntu Host OS (native Linux)
-   - Dev
-     - Unreal 5 - offload to RTX 3090 (no windows VM)
-   - Docker
-     - Jellyfin
-       - Use Arc A310 for transcoding
-       - Connect externally via tailscale
-   - VMs
-     - Hosted Services (Ubuntu 24.04)
-       - Connected to Hetzner vps via Wireguard
-       - Docker
-         - XWiki
-         - Nextcloud
-         - Joplin
-         - OnlyOffice
-         - Cockpit
-         - Wireguard
-     - Gaming (Windows 11)
-       - RTX 3090 pass through, accessed via Looking Glass + SPICE + Scream?
-       - Office
-- Hetzner VPS
-  - Hosts bitrealm.dev
-  - Reverse proxy for hosted services
