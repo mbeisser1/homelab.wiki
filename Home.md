@@ -126,7 +126,7 @@ Info:
 
 ### Evoluent Vertical Mouse 4
 
-<img width="256" height="284" alt="image" src="https://github.com/user-attachments/assets/abc35b6e-7f31-447a-bd15-a62b16ef634b" />
+<img width="128" height="142" alt="image" src="https://github.com/user-attachments/assets/abc35b6e-7f31-447a-bd15-a62b16ef634b" />
 
 ```bash
 $ xinput
