@@ -130,8 +130,8 @@ Info:
 
 ```bash
 $ xinput
-⎡ Virtual core pointer                    	id=2	[master pointer  (3)]
-⎜   ↳ Virtual core XTEST pointer              	id=4	[slave  pointer  (2)]
+⎡ Virtual core pointer                    	        id=2	[master pointer  (3)]
+⎜   ↳ Virtual core XTEST pointer              	        id=4	[slave  pointer  (2)]
 ⎜   ↳ Logitech USB Multimedia Keyboard Consumer Control	id=8	[slave  pointer  (2)]
 ⎜   ↳ Kingsis Peripherals Evoluent VerticalMouse 4	id=11	[slave  pointer  (2)]
 
