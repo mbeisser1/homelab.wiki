@@ -153,9 +153,7 @@ Section "InputClass"
         MatchUSBID      "1a7c:0191"
         Option "ButtonMapping" "1 3 0 4 5 6 7 8 2 10"
 EndSection
-
 ```
-
 
 # Previous Setup
 I had 2 old machines; A NAS and a gaming PC. The power supply on the NAS died, and the only way to turn the PC on was to get down and press the power button conveniently hidden below the graphics card on the motherboard.
