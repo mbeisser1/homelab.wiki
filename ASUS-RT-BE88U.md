@@ -37,7 +37,7 @@ Download and install for `dnsmasq`.
 
 ## LAN
 - Setup dhcp range
-- Set DNS (should we do this here or at WAN level?)
+- Set DNS (don't set at WAN level)
   - 9.9.9.9 (quad nine)
   - 1.1.1.1 (cloud flare)
 
