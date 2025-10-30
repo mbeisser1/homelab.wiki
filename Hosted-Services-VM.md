@@ -1,3 +1,150 @@
+# Cloudflare Tunnel + Nginx Proxy Manager Setup 
+
+## Overview
+
+Here's how to setup up a Cloudflare Tunnel and Nginx Proxy Manager to access LAN services with working SSL certificates for both remote (internet) and local (LAN) access.
+
+**Architecture:**
+- Remote access: Cloudflare Tunnel → Nginx Proxy Manager → LANService
+- Local access: Local DNS → Nginx Proxy Manager → Service
+
+---
+
+## Step 1: Configure Local DNS (dnsmasq)
+
+dnsmasq run on the [ASUS-RT-BE88U](ASUS-RT-BE88U) router.
+
+**Verify DNS resolution:**
+```bash
+nslookup stream.bitrealm.dev
+```
+
+Should return your local Nginx Proxy Manager IP.
+
+---
+
+## Step 2: Create Cloudflare API Token
+
+Needed for Let's Encrypt DNS validation in Nginx Proxy Manager.
+
+1. Go to **Cloudflare Dashboard** → **My Profile** → **API Tokens**
+2. Click **Create Token**
+3. Set permissions:
+   - **Permissions:** Zone → DNS → Edit
+   - **Zone Resources:** Include → Specific zone → Your domain
+4. **Create Token** and copy the token (shown only once)
+
+---
+
+## Step 3: Configure Cloudflare Tunnel
+
+Update your Cloudflare Tunnel to point to Nginx Proxy Manager on **port 8080** (the proxy port, not 8081).
+
+**Option A: Via config.yml (Recommended)**
+
+Edit `~/.cloudflared/config.yml` or your Docker config volume:
+
+```yaml
+tunnel: your-tunnel-name
+credentials-file: /etc/cloudflared/credentials.json
+
+ingress:
+  - hostname: yourdomain.com
+    service: http://nginx-proxy-manager:80
+  - hostname: "*.yourdomain.com"
+    service: http://nginx-proxy-manager:80
+  - service: http_status:404
+```
+
+Restart the tunnel:
+```bash
+docker-compose restart cloudflare-tunnel
+```
+
+**Option B: Via Cloudflare Dashboard**
+
+1. Go to **Tunnels** → Your tunnel → **Public Hostname**
+2. Edit the hostname to point to: `http://192.168.1.100:80`
+   - Replace with your Nginx Proxy Manager IP and **port 80**
+
+---
+
+## Step 4: Set Up Proxy Host in Nginx Proxy Manager
+
+For each service you want to expose (e.g., `stream.bitrealm.dev`):
+
+1. Go to **Proxy Hosts** → **Add Proxy Host**
+2. **Domain Names:** Enter your subdomain (e.g., `stream.bitrealm.dev`)
+3. **Scheme:** `http`
+4. **Forward Hostname/IP:** Your service's local IP (e.g., `192.168.50.100`)
+5. **Forward Port:** Your service's port (e.g., `8096`)
+6. Go to **SSL tab**
+
+---
+
+## Step 5: Request Let's Encrypt Certificate
+
+In the **SSL tab** of your Proxy Host:
+
+1. **Certificate:** Select **Request a new SSL Certificate**
+2. **DNS Provider:** Select **Cloudflare**
+3. **Credentials File Content:** Paste your Cloudflare API token (from Step 2)
+4. **Propagation Seconds:** Leave empty (uses default)
+5. **Email Address:** Enter an email for Let's Encrypt notifications
+6. **Check:** Agree to Let's Encrypt Terms of Service
+7. **Force SSL:** Enable (optional but recommended)
+8. Click **Save**
+
+Wait 2-5 minutes for certificate validation and issuance.
+
+---
+
+## Step 6: Verify Both Access Methods
+
+**Remote Access (through Cloudflare):**
+- Access your domain from the internet
+- Should work without certificate warnings
+
+**Local Access (through local DNS):**
+- Access your domain from a LAN device
+- Should resolve to your local Nginx Proxy Manager IP
+- Should stay completely local (not route through Cloudflare)
+- Should work without certificate warnings
+
+**Check if local traffic stays local:**
+- Monitor Cloudflare Tunnel logs—LAN access should **not** appear
+- Verify device is using correct DNS (should resolve to `192.168.1.100`)
+
+---
+
+## Docker Compose Example
+
+```yaml
+services:
+  cloudflare-tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflare-tunnel
+    restart: unless-stopped
+    environment:
+      - TUNNEL_NAME=your-tunnel-name
+      - TUNNEL_TOKEN=$TUNNEL_TOKEN
+    volumes:
+      - ./config:/etc/cloudflared
+    command: tunnel --no-autoupdate run
+
+  nginx-proxy-manager:
+    image: jc21/nginx-proxy-manager:latest
+    container_name: nginx-proxy-manager
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "81:81"
+      - "443:443"
+    volumes:
+      - ./data:/data
+      - ./letsencrypt:/etc/letsencrypt
+```
+
 # Mount SnapRAID Pool
 Use virtiofs for simplicity. (Could use 9p/Plan 9 but more complicated.)
 - The guest root can modify files on the shared pool. 
