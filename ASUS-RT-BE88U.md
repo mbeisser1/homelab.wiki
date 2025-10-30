@@ -15,13 +15,13 @@ Internet is only 1G up/down, but there might be advantages for NFS and SAMBA if 
 
 **Total: 11 ports** (10 RJ45 + 1 SFP+)
 
-Power Consumption: ??
+Power Consumption: ~10 Watts
 
 ## Merlin Firmware
 Latest Stable: [3006.102.5](https://www.asuswrt-merlin.net/)
 Date: 2025-10-04
 
-This didn't have any features I needed and breaks the easy NordVPN VPN setup.
+Download and install for `dnsmasq`.
 
 # Config Options
 
@@ -43,7 +43,7 @@ This didn't have any features I needed and breaks the easy NordVPN VPN setup.
 
 | Client Name               | MAC Address       | IP Address     |
 |---------------------------|-------------------|----------------|
-| NAS Workstation           | XX:66:DE:4F:69:F4 | 192.168.50.100 |
+| NAS Workstation (10G NIC) | 4E:66:DE:4F:69:F4 | 192.168.50.100 |
 | Windows 11 VM             | VM assigned       | 192.168.50.110 |
 | NAS Hosted                | VM assigned       | 192.168.50.120 |
 | Brother Printer HL-2280DW | 00:80:92:CB:6B:AE | 192.168.50.200 |
@@ -54,3 +54,28 @@ This didn't have any features I needed and breaks the easy NordVPN VPN setup.
   - Generate new token: Home > NordVPN > Access token
 - Apply to all devices - No
   - Add devices as needed
+
+## Administration
+**System**
+- Enable JFFS custom scripts and configs
+  (This allows dnsmasq changes to survive reboots)
+
+## dnsmasq
+
+**SSH Steps:**
+
+```bash
+# Connect to router
+ssh bitadmin@192.168.50.1
+
+# Create dnsmasq config
+vi /jffs/configs/dnsmasq.conf.add
+address=/stream.bitrealm.dev/192.168.50.100
+address=/stream.bitrealm.dev/::1 # disable ipv6 locally for this domain name
+
+service restart_dnsmasq
+```
+
+- Use `/jffs/configs/dnsmasq.conf.add` (not `/etc/dnsmasq.conf` — changes won't survive reboot)
+- Entries automatically merge with firmware's default configuration
+- Changes persist across reboots and firmware updates
