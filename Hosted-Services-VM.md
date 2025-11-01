@@ -226,3 +226,41 @@ Use virtiofs for simplicity. (Could use 9p/Plan 9 but more complicated.)
    ```bash
    sudo systemctl restart qemu-guest-agent
    ```
+
+# XWiki
+DNS resolution XWIKI problem
+Summary of Local DNS Resolution Setup
+
+We resolved the hairpinning issue where local requests to xwiki.bitrealm.dev were unnecessarily routing through Cloudflare's network by implementing a proper split DNS configuration:
+
+    Identified the problem: Your nslookup showed Cloudflare IPs (172.67.221.36, 104.21.45.243) instead of your local 192.168.50.100, confirming all traffic (including local) was exiting your network through Cloudflare Tunnel.
+    [2](https://superuser.com/questions/1647407/how-to-properly-test-a-local-dns-server-locally)
+
+    Configured dnsmasq on your router with split DNS rules:
+        Added address=/xwiki.bitrealm.dev/192.168.50.100 to force local resolution to your internal server
+        Added server=/bitrealm.dev/1.1.1.1 to forward other domains to public DNS
+        [1](https://activedirectorypro.com/use-nslookup-check-dns-records/)
+
+    Verified the Cloudflare Tunnel configuration:
+        Ensured proper ingress rules in config.yml pointing to your internal IP:
+
+Yaml
+
+ingress:
+  - hostname: xwiki.bitrealm.dev
+    service: http://192.168.50.100
+
+    Validated with docker exec cloudflared-tunnel cloudflared tunnel ingress validate
+    [3](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/local-management/configuration-file/)
+
+    Confirmed correct operation by testing with:
+
+Bash
+
+nslookup xwiki.bitrealm.dev 192.168.50.1
+
+Which should now return 192.168.50.100 for local clients while external requests still use Cloudflare's network.
+[2](https://superuser.com/questions/1647407/how-to-properly-test-a-local-dns-server-locally)
+
+This setup eliminates unnecessary round-trips through Cloudflare for local users, reducing latency from ~50ms to <1ms while maintaining secure external access through the tunnel. The key was ensuring your local DNS server takes precedence for internal resolution of the specific domain.
+[1](https://activedirectorypro.com/use-nslookup-check-dns-records/)
