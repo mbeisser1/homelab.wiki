@@ -79,3 +79,22 @@ service restart_dnsmasq
 - Use `/jffs/configs/dnsmasq.conf.add` (not `/etc/dnsmasq.conf` — changes won't survive reboot)
 - Entries automatically merge with firmware's default configuration
 - Changes persist across reboots and firmware updates
+
+
+= Tailscale
+IP forwarding is what allows your Linux machine to act as a router by passing network traffic between different networks.
+[2](https://www.twingate.com/blog/glossary/ip-forwarding)
+Why It Matters for Tailscale
+
+By default, Linux systems are configured to only handle traffic destined for themselves. When IP forwarding is disabled, your machine will drop any packets that aren't addressed directly to it.
+
+When you advertise routes in Tailscale, you're essentially telling your machine to become a subnet router—a gateway that forwards traffic between your Tailscale network and your local network (or other subnets).
+[3](https://tailscale.com/kb/1019/subnets)
+[1](https://tailscale.com/kb/1406/quick-guide-subnets)
+
+```
+
+echo 'net.ipv4.ip_forward = 1' | sudo tee -a /etc/sysctl.d/99-tailscale.conf
+echo 'net.ipv6.conf.all.forwarding = 1' | sudo tee -a /etc/sysctl.d/99-tailscale.conf
+sudo sysctl -p /etc/sysctl.d/99-tailscale.conf
+```
