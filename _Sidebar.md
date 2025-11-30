@@ -1,6 +1,7 @@
 - NAS Workstation
   - [Router](ASUS-RT-BE88U)
   - [User Setup](New-User)
+  - [Postfix Mail](Setup-Postfix-Mail)
   - [Jellyfin](Jellyfin-Setup)
 - Virtual Machines
   - [Windows 11](Windows-11)
